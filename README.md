@@ -1,46 +1,190 @@
-# Assignment 1 — Forced Alignment using Montreal Forced Aligner (MFA)
+# 🎯 Assignment 1 — Forced Alignment using Montreal Forced Aligner (MFA)
 
-## Overview
-This repository runs a forced-alignment pipeline using Montreal Forced Aligner (MFA).  
-Input: `wav/` (audio files) and `transcripts/` (matching `.txt` files, same basename).  
-Output: MFA-generated `.TextGrid` files in `output/` and a CSV summary.
+## 🧠 Objective
+This repository implements **Forced Alignment** using the **Montreal Forced Aligner (MFA)** as part of the **IIIT Hyderabad Research Assignment**.  
+The objective is to understand and execute a complete forced alignment pipeline between **speech audio** and **phonetic transcriptions**, and to analyze the alignment accuracy.
 
-## Requirements
-- Python 3.10 or 3.11 (MFA & kalpy require <= 3.11)
-- `montreal-forced-aligner` installed (pip or conda)
-  - pip: `pip install montreal-forced-aligner`
-  - or conda (recommended on Windows): `conda install -c conda-forge montreal-forced-aligner`
+---
 
-Optional:
-- `praatio` if you want programmatic TextGrid handling: `pip install praatio`
+## 🗣️ What is Forced Alignment?
+**Forced Alignment** is the process of automatically aligning an audio recording with its text transcription at the **word** and **phoneme** level.
 
-## Files
-- `prepare_data.py` — validates and normalizes transcripts
-- `train_g2p.py` — wrapper for `mfa train_g2p`
-- `align.py` — wrapper for `mfa align`
-- `parse_textgrids.py` — converts TextGrids to CSV summary
-- `run_all.sh` / `run_all.bat` — one-command pipeline runner (edit models if desired)
+It determines when each word or sound begins and ends in the speech signal.  
+In simpler terms:
+> If you know *what* was said (the transcript), forced alignment helps you determine *when* it was said in the audio.
 
-## Quick start
-1. Ensure Python 3.10 or 3.11 environment:
-   - On Windows, use conda: `conda create -n mfa python=3.10`
-2. Activate env and install MFA:
-   - `pip install montreal-forced-aligner`
-3. Place audio files into `wav/` and their transcripts into `transcripts/` (same basename; `.txt`).
-4. Run:
-   - Unix: `./run_all.sh`
-   - Windows: `run_all.bat`
+### Example:
+**Audio:**  
+A speaker says — “Hello world”
 
-## Notes and troubleshooting
-- If you see `_kalpy` import errors, you are likely using an unsupported Python version. Recreate the env with Python 3.10.
-- On Windows, prefer `conda install -c conda-forge montreal-forced-aligner` to avoid build errors.
-- If you want to use an existing dictionary (no G2P), download and use `english_us_arpa` or another dictionary:
+**Transcript:**
+HELLO WORLD
+
+
+**Pronunciation Dictionary:**
+
+
+HELLO HH AH L OW
+WORLD W ER L D
+
+
+**Output (TextGrid):**
+
+
+Words:
+0.00 – 0.45 HELLO
+0.45 – 0.90 WORLD
+
+Phones:
+0.00 – 0.10 HH
+0.10 – 0.25 AH
+0.25 – 0.40 L
+0.40 – 0.45 OW
+0.45 – 0.55 W
+0.55 – 0.70 ER
+0.70 – 0.85 L
+0.85 – 0.90 D
+
+
+---
+
+## 📂 Repository Structure
+
+
+IIITHyderabad-ResearchAssignment/
+├── data/
+│ ├── wav/ # Contains audio (.wav) files
+│ ├── transcripts/ # Contains text transcripts for each audio file
+│
+├── output/
+│ ├── TextGrid/ # Generated alignment files (.TextGrid)
+│ └── logs/ # Log files and intermediate outputs
+│
+├── scripts/
+│ ├── setup_mfa.sh # Environment setup script
+│ ├── align_audio.py # Script for performing forced alignment
+│ ├── train_g2p.py # Optional: Train custom G2P dictionary
+│
+├── requirements.txt # Python dependencies
+├── report.pdf # Assignment report (summary, visualizations, observations)
+└── README.md # Documentation (this file)
+
+
+---
+
+## ⚙️ Installation & Setup
+
+### Step 1 — Clone the Repository
+```bash
+git clone https://github.com/Aarathi1535/IIITHyderabad-ResearchAssignment.git
+cd IIITHyderabad-ResearchAssignment
+```
+
+Step 2 — Install Montreal Forced Aligner
+
+Refer to the official documentation
+.
+
+Or install via pip:
+```bash
+pip install montreal-forced-aligner
+```
+
+Verify installation:
+```bash
+mfa version
+```
+Step 3 — Install Python Dependencies
+
+If the project uses additional scripts:
+```bash
+pip install -r requirements.txt
+```
+🧰 Data Preparation
+
+Ensure your dataset is organized as follows:
+```bash
+data/
+ ├── wav/
+ │   ├── sample1.wav
+ │   ├── sample2.wav
+ │   └── ...
+ └── transcripts/
+     ├── sample1.txt
+     ├── sample2.txt
+     └── ...
+```
+
+Each .txt file should contain the exact transcript for its corresponding .wav file.
+
+📖 Using Pretrained or Custom Dictionaries
+Option 1 — Use an existing MFA dictionary
+```bash
 mfa model download dictionary english_us_arpa
-mfa model download acoustic english_us_arpa
-mfa align wav/ transcripts/ english_us_arpa english_us_arpa output/
+```
+Option 2 — Train your own G2P dictionary
+```bash
+mfa train_g2p data/transcripts/ custom_dict
+```
+🚀 Run Forced Alignment
 
-## Deliverables
-- `output/*.TextGrid` — alignment outputs
-- `output/textgrid_summary.csv` — parsed boundaries
-- Add a short PDF report (sample template in repository root) describing models used, examples of alignments, and observations.
+To perform alignment using the provided data and dictionary:
+```bash
+mfa align data/ english_us_arpa output/
+```
 
+If using a custom dictionary:
+```bash
+mfa align data/ custom_dict output/
+```
+
+This will generate .TextGrid files for each audio file in the output folder.
+
+🔍 Inspect and Analyze the Output
+
+After alignment, you can find the generated files in:
+```bash
+output/TextGrid/
+```
+
+Example:
+```bash
+output/TextGrid/sample1.TextGrid
+output/TextGrid/sample2.TextGrid
+```
+
+Open these files in Praat to visualize:
+
+Word boundaries
+
+Phoneme segmentation
+
+Timing offsets or mismatches
+
+📊 Observations and Analysis
+
+When analyzing .TextGrid outputs:
+
+Check how accurately word and phoneme boundaries align.
+
+Note any skipped phonemes or time mismatches.
+
+Observe how accent and pronunciation differences affect alignment.
+
+📦 Deliverables
+
+The following items are included/submitted in this repository:
+```bash
+Scripts for setup and alignment (scripts/ folder)
+
+Dataset folders (wav/, transcripts/)
+
+Output .TextGrid files (output/TextGrid/)
+
+A short report summarizing:
+
+Dictionary/model used
+```
+Sample alignment visualization from Praat
+
+Key findings and observations
