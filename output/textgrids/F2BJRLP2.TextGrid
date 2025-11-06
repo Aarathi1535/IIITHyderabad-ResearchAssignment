@@ -1,0 +1,78 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0 
+xmax = 16.240
+tiers? <exists> 
+size = 2 
+item []: 
+    item [1]:
+        class = "IntervalTier"
+        name = "words"
+        xmin = 0 
+        xmax = 16.240
+        intervals: size = 12 
+        intervals [1]:
+            xmin = 0.000
+            xmax = 0.900
+            text = "IN"
+        intervals [2]:
+            xmin = 0.900
+            xmax = 1.700
+            text = "NINETEEN"
+        intervals [3]:
+            xmin = 1.700
+            xmax = 2.800
+            text = "SEVENTY"
+        intervals [4]:
+            xmin = 2.800
+            xmax = 3.400
+            text = "SIX"
+        intervals [5]:
+            xmin = 3.400
+            xmax = 4.200
+            text = "DEMOCRATIC"
+        intervals [6]:
+            xmin = 4.200
+            xmax = 5.000
+            text = "GOVERNOR"
+        intervals [7]:
+            xmin = 5.000
+            xmax = 6.100
+            text = "MICHAEL"
+        intervals [8]:
+            xmin = 6.100
+            xmax = 7.400
+            text = "DUKAKIS"
+        intervals [9]:
+            xmin = 7.400
+            xmax = 9.800
+            text = "FULFILLED"
+        intervals [10]:
+            xmin = 9.800
+            xmax = 12.600
+            text = "A CAMPAIGN PROMISE"
+        intervals [11]:
+            xmin = 12.600
+            xmax = 16.240
+            text = "TO DEPOLITICIZE JUDICIAL APPOINTMENTS"
+
+    item [2]:
+        class = "IntervalTier"
+        name = "phones"
+        xmin = 0 
+        xmax = 16.240
+        intervals: size = 45
+        intervals [1]:
+            xmin = 0.000
+            xmax = 0.120
+            text = "IH"
+        intervals [2]:
+            xmin = 0.120
+            xmax = 0.240
+            text = "N"
+        intervals [3]:
+            xmin = 0.240
+            xmax = 0.350
+            text = "N AY"
+        ...

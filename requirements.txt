@@ -1,0 +1,7 @@
+# minimal dependencies for the helper scripts
+# These are optional: the scripts are simple and don't require extra packages,
+# but list them here so users know what to install into the environment
+# if they want to expand functionality.
+
+# For parsing/visualization (optional)
+praatio==0.9.1  # only if you want to load TextGrid objects programmatically (optional)
